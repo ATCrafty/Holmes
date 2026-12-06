@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Holmes</string>
+    <string name="tagline_baker_street">Smart Clearnet &amp; Photo Research</string>
+    <string name="auth_title">Holmes</string>
+    <string name="auth_subtitle">Search across public clearnet networks, forums, archives, and photos with four research depth tiers.</string>
+    <string name="auth_sign_in_cta">Connect Google Account</string>
+    <string name="auth_security_note">Connect Google to sync saved searches across devices.</string>
+    <string name="nav_investigate">Search</string>
+    <string name="nav_casebook">Searches</string>
+    <string name="search_hint">Ask anything, search web, or attach a photo…</string>
+    <string name="search_action">Search</string>
+    <string name="section_verdict">Verdict</string>
+    <string name="section_summary">Summary</string>
+    <string name="section_key_facts">Key Findings</string>
+    <string name="section_pros_cons">Pros &amp; Cons</string>
+    <string name="section_sources">Sources</string>
+    <string name="section_follow_up">Related Searches</string>
+    <string name="action_save_case">Save</string>
+    <string name="action_saved_case">Saved</string>
+    <string name="action_share_dossier">Share</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="empty_casebook_title">No Saved Searches</string>
+    <string name="empty_casebook_subtitle">Completed searches are saved here automatically unless Temporary mode is turned on.</string>
+    <string name="error_empty_query">Enter a query or capture/pick a photo to search.</string>
+</resources>

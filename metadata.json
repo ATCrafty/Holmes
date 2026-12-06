@@ -1,0 +1,6 @@
+{
+  "name": "Holmes",
+  "description": "Holmes 2.0: Personal digital footprint, breach intelligence, and multi-source web & photo OSINT research platform for Android 7.0+ and Windows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,6 @@
+{
+  "summary": "Comprehensive audit of the Holmes Android codebase and a phased, file-by-file implementation plan to upgrade Holmes V1.000 into Sherlock Holmes 2.0 (Keystore-backed DataStore security, HIBP breach/k-Anonymity checks, Data Broker directory, GitHub secret & domain/CVE intelligence, animated M3 Intelligence Center UI, HTML/PDF dossier export, unit tests, and v2.000 multi-ABI APKs).",
+  "updatedAt": "2026-12-06T03:59:09.550676741Z",
+  "requestFeedback": true,
+  "userFacing": true
+}

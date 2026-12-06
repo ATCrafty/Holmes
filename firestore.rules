@@ -1,0 +1,88 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string &&
+             id.size() >= 1 &&
+             id.size() <= 128 &&
+             id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidInvestigation(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.query is string && data.query.size() >= 1 && data.query.size() <= 240 &&
+             data.verdict is string && data.verdict.size() >= 1 && data.verdict.size() <= 800 &&
+             data.executiveSummary is string && data.executiveSummary.size() >= 1 && data.executiveSummary.size() <= 8000 &&
+             data.keyFacts is list && data.keyFacts.size() <= 12 &&
+             (data.keyFacts.size() == 0 || data.keyFacts[0] is map) &&
+             data.pros is list && data.pros.size() <= 8 &&
+             (data.pros.size() == 0 || data.pros[0] is string) &&
+             data.cons is list && data.cons.size() <= 8 &&
+             (data.cons.size() == 0 || data.cons[0] is string) &&
+             data.followUpQueries is list && data.followUpQueries.size() <= 6 &&
+             (data.followUpQueries.size() == 0 || data.followUpQueries[0] is string) &&
+             data.sources is list && data.sources.size() <= 30 &&
+             (data.sources.size() == 0 || data.sources[0] is map) &&
+             data.sourceCount is int && data.sourceCount >= 0 && data.sourceCount <= 100 &&
+             data.pinned is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/investigations/{investigationId} {
+      allow get: if isOwner(userId) && isValidId(investigationId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+                       isValidId(investigationId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'query', 'verdict', 'executiveSummary',
+                         'keyFacts', 'pros', 'cons', 'followUpQueries',
+                         'sources', 'sourceCount', 'pinned', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'query', 'verdict', 'executiveSummary',
+                         'keyFacts', 'pros', 'cons', 'followUpQueries',
+                         'sources', 'sourceCount', 'pinned', 'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidInvestigation(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(investigationId) &&
+                       isValidInvestigation(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         incoming().diff(existing()).affectedKeys().hasOnly(['pinned', 'updatedAt']) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly(['query', 'updatedAt']) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'verdict', 'executiveSummary', 'keyFacts', 'pros', 'cons',
+                           'followUpQueries', 'sources', 'sourceCount', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(investigationId);
+    }
+  }
+}

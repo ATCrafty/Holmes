@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "Investigation": {
+      "title": "Investigation",
+      "description": "A saved multi-source web investigation with AI synthesis and extracted key facts.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID"
+        },
+        "query": {
+          "type": "string",
+          "description": "Original user search query"
+        },
+        "verdict": {
+          "type": "string",
+          "description": "One-sentence bottom line verdict from Sherlock AI"
+        },
+        "executiveSummary": {
+          "type": "string",
+          "description": "Synthesized summary across all discovered internet sources"
+        },
+        "keyFacts": {
+          "type": "array",
+          "description": "Extracted key facts with category and source references"
+        },
+        "pros": {
+          "type": "array",
+          "description": "Positive points or consensus strengths extracted from sources"
+        },
+        "cons": {
+          "type": "array",
+          "description": "Caveats, drawbacks, or counterarguments extracted from sources"
+        },
+        "followUpQueries": {
+          "type": "array",
+          "description": "Suggested follow-up investigation queries"
+        },
+        "sources": {
+          "type": "array",
+          "description": "Discovered source records from Reddit, Wikipedia, forums, and web"
+        },
+        "sourceCount": {
+          "type": "integer",
+          "description": "Total number of sources analyzed"
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the investigation is pinned in the Casebook"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())"
+        }
+      },
+      "required": [
+        "userId",
+        "query",
+        "verdict",
+        "executiveSummary",
+        "keyFacts",
+        "pros",
+        "cons",
+        "followUpQueries",
+        "sources",
+        "sourceCount",
+        "pinned",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/investigations/{investigationId}": {
+      "schema": {
+        "$ref": "#/entities/Investigation"
+      },
+      "description": "User-scoped saved internet investigations and AI summaries"
+    }
+  }
+}
